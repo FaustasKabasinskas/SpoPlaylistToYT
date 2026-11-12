@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"lt.viko.eif.fkabasinskas"},{"l":"lt.viko.eif.fkabasinskas.dto"},{"l":"lt.viko.eif.fkabasinskas.filters"},{"l":"lt.viko.eif.fkabasinskas.model"},{"l":"lt.viko.eif.fkabasinskas.repository"},{"l":"lt.viko.eif.fkabasinskas.resource"},{"l":"lt.viko.eif.fkabasinskas.service"}];updateSearchResults();

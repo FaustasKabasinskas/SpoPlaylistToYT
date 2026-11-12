@@ -1,0 +1,25 @@
+# ===== Build rezultatai =====
+target/
+playlist-api/target/
+node_modules/
+dist/
+
+# ===== IDE =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+.vs/
+
+# ===== H2 db (kuriama paleidus) =====
+playlist-api/data/
+*.mv.db
+*.trace.db
+
+.env
+*.env
+application-local.properties
+.DS_Store
+Thumbs.db

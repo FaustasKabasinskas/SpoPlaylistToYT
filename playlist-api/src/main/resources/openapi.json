@@ -1,0 +1,262 @@
+
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Playlist API",
+    "description": "Grojaraščių valdymo endpointai. Integruota su Spotify API.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8997",
+      "description": "Local Spring Boot Server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Playlist API",
+      "description": "Grojaraščių ir dainų operacijos"
+    }
+  ],
+  "paths": {
+    "/api/playlists": {
+      "get": {
+        "tags": ["Playlist API"],
+        "summary": "Gauti visus grojaraščius",
+        "description": "Grąžina visų duomenų bazėje esančių grojaraščių sąrašą su priskirtomis dainomis.",
+        "responses": {
+          "200": {
+            "description": "Sėkmingai gauti duomenys",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Playlist" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/playlists/{id}": {
+      "get": {
+        "tags": ["Playlist API"],
+        "summary": "Gauti grojaraštį pagal ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sėkmingai rastas grojaraštis",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Playlist" }
+              }
+            }
+          },
+          "404": {
+            "description": "Grojaraštis nerastas"
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Playlist API"],
+        "summary": "Ištrinti grojaraštį",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Grojaraštis sėkmingai ištrintas"
+          },
+          "404": {
+            "description": "Grojaraštis nerastas"
+          }
+        }
+      }
+    },
+    "/api/playlists/{id}/rate": {
+      "patch": {
+        "tags": ["Playlist API"],
+        "summary": "Įvertinti grojaraštį",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RatingRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grojaraštis sėkmingai įvertintas",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Playlist" }
+              }
+            }
+          },
+          "404": {
+            "description": "Grojaraštis nerastas"
+          }
+        }
+      }
+    },
+    "/api/playlists/import/{spotifyId}": {
+      "post": {
+        "tags": ["Playlist API"],
+        "summary": "Importuoti grojaraštį iš Spotify",
+        "parameters": [
+          {
+            "name": "spotifyId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Spotify grojaraščio ID (pvz., 37i9dQZF1DXcBWIGoYBM5M)"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Grojaraštis sėkmingai importuotas",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Playlist" }
+              }
+            }
+          },
+          "400": {
+            "description": "Nepavyko rasti grojaraščio arba jis yra tuščias"
+          }
+        }
+      }
+    },
+    "/api/tracks/{id}": {
+      "delete": {
+        "tags": ["Playlist API"],
+        "summary": "Ištrinti dainą iš grojaraščio",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Daina sėkmingai ištrinta"
+          },
+          "404": {
+            "description": "Daina nerasta"
+          }
+        }
+      }
+    },
+    "/api/tracks/{id}/rate": {
+      "patch": {
+        "tags": ["Playlist API"],
+        "summary": "Įvertinti dainą",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RatingRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Daina sėkmingai įvertinta",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TrackItem" }
+              }
+            }
+          },
+          "404": {
+            "description": "Daina nerasta"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Playlist": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "rating": { "type": "integer" },
+          "tracks": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/TrackItem" }
+          },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Link" }
+          }
+        }
+      },
+      "TrackItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "spotifyId": { "type": "string" },
+          "songTitle": { "type": "string" },
+          "songArtist": { "type": "string" },
+          "trackOrder": { "type": "integer" },
+          "userComment": { "type": "string" },
+          "personalRating": { "type": "integer" },
+          "durationMs": { "type": "integer" },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Link" }
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "properties": {
+          "rel": { "type": "string" },
+          "href": { "type": "string" },
+          "method": { "type": "string" }
+        }
+      },
+      "RatingRequest": {
+        "type": "object",
+        "properties": {
+          "rating": { "type": "integer", "example": 5 }
+        }
+      }
+    }
+  }
+}
