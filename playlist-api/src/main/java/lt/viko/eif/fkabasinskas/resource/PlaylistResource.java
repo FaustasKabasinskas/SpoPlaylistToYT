@@ -138,7 +138,7 @@ public class PlaylistResource {
             throw new WebApplicationException("Grojaraštis nerastas", Response.Status.NOT_FOUND);
         }
 
-        int rating = body.getOrDefault("rating", 0);
+        int rating = extractRating(body);
         playlist.setRating(rating);
         playlistRepository.save(playlist);
 
@@ -168,7 +168,7 @@ public class PlaylistResource {
             throw new WebApplicationException("Daina nerasta", Response.Status.NOT_FOUND);
         }
 
-        int rating = body.getOrDefault("rating", 0);
+        int rating = extractRating(body);
         track.setPersonalRating(rating);
         trackItemRepository.save(track);
 
@@ -179,6 +179,21 @@ public class PlaylistResource {
         }
 
         return freshTrack;    }
+
+    /**
+     * Gauna ir patikrina įvertinimą iš užklausos.
+     * @param body užklausa ("rating": 5).
+     * @return įvertinimas [0; 5].
+     */
+    static int extractRating(Map<String, Integer> body) {
+        Integer rating = (body == null) ? null : body.get("rating");
+        if (rating == null || rating < 0 || rating > 5) {
+            throw new WebApplicationException(Response.status(Response.Status.BAD_REQUEST)
+                    .entity(Map.of("error", "Įvertinimas turi būti sveikasis skaičius nuo 0 iki 5"))
+                    .type(MediaType.APPLICATION_JSON).build());
+        }
+        return rating;
+    }
 
     /**
      * Importuoja grojaraštį iš Spotify platformos naudojant Spotify id, sukuria grojaraščio kopiją duomenų bazėje, automatiškai surenka dainų informaciją, perduoda ir atgauna informaciją pipeline'ui Youtube nuorodai gauti ir papildyti.
@@ -208,7 +223,9 @@ public class PlaylistResource {
         Playlist newPlaylist = new Playlist();
         newPlaylist.setName(spotifyData.getName() + "(ID: " + spotifyId + ")");
         newPlaylist.setDescription(spotifyData.getDescription());
-        newPlaylist.setImageUrl(spotifyData.getImages().get(0).getUrl());
+        if (spotifyData.getImages() != null && !spotifyData.getImages().isEmpty()) {
+            newPlaylist.setImageUrl(spotifyData.getImages().get(0).getUrl());
+        }
         newPlaylist.setRating(0);
 
         int order = 1;

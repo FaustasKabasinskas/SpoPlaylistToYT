@@ -1,0 +1,61 @@
+{
+  "href": "https://api.spotify.com/v1/playlists/test/tracks",
+  "items": [
+    {
+      "added_at": "2026-11-01T00:00:00Z",
+      "track": {
+        "id": "track-1",
+        "name": "First Song",
+        "duration_ms": 201000,
+        "album": {
+          "name": "Album One",
+          "images": [
+            {
+              "url": "https://i.scdn.co/image/album.jpg"
+            }
+          ]
+        },
+        "artists": [
+          {
+            "name": "Artist A"
+          },
+          {
+            "name": "Artist B"
+          }
+        ]
+      }
+    },
+    {
+      "track": {
+        "id": "track-2",
+        "name": "Second Song",
+        "duration_ms": 180500,
+        "album": {
+          "images": []
+        },
+        "artists": [
+          {
+            "name": "Artist C"
+          }
+        ]
+      }
+    },
+    {
+      "track": null
+    },
+    {
+      "track": {
+        "id": "track-3",
+        "name": "An Artist Song",
+        "duration_ms": 99000,
+        "album": null,
+        "artists": []
+      }
+    }
+  ],
+  "limit": 100,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 4
+}

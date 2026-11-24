@@ -67,9 +67,9 @@ public class SpotifyApiService {
 
             HttpResponse<String> response = HttpClient.newHttpClient()
                     .send(request, HttpResponse.BodyHandlers.ofString());
-
-            System.out.println("TRACKS STATUS: " + response.statusCode());
-            System.out.println("TRACKS BODY: " + response.body().substring(0, Math.min(500, response.body().length())));
+//
+//            System.out.println("TRACKS STATUS: " + response.statusCode());
+//            System.out.println("TRACKS BODY: " + response.body().substring(0, Math.min(500, response.body().length())));
 
 
             return new ObjectMapper().readValue(response.body(), SpotifyTracks.class);

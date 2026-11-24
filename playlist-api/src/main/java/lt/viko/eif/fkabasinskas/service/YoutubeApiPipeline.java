@@ -23,56 +23,7 @@ import java.time.Duration;
  */
 @Service
 public class YoutubeApiPipeline {
-//    @Value("${invidious.datasource.url}")
-//    private String apiUrl;
-//
-//    private final HttpClient httpClient = HttpClient.newHttpClient();
-//
-//    public String getYoutubeLinkForTrack(String searchQuery) {
-//        try {
-//            String encodedQuery = URLEncoder.encode(searchQuery, StandardCharsets.UTF_8);
-//            String urlString = apiUrl + encodedQuery;
-//
-//            HttpRequest request = HttpRequest.newBuilder()
-//                    .uri(URI.create(urlString))
-//                    .header("Content-Type", "application/json")
-//                    .GET()
-//                    .build();
-//
-//            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-//
-//            if (response.statusCode() != 200) {
-//                System.err.println("Klaida ieškant '" + searchQuery + "'");
-//                System.err.println("HTTP status: " + response.statusCode());
-//                System.err.println("API response: " + response.body());
-//                return "Nuoroda nerasta";
-//            }
-//
-//            ObjectMapper mapper = new ObjectMapper();
-//            JsonNode rootNode = mapper.readTree(response.body());
-//
-//            if (rootNode.isArray() && !rootNode.isEmpty()) {
-//                for (int i = 0; i < 3; i++) {
-//                    String videoId = rootNode.get(i).path("videoId").asText();
-//
-//                    if (videoId != null && !videoId.isEmpty()) {
-//                        return "https://www.youtube.com/watch?v=" + videoId;
-//                    } else {
-//                        System.err.println(i + " netinkamas dainai: " + searchQuery + ", tikrinamas sekantis");
-//                    }
-//                }
-//            } else {
-//                System.err.println("YouTube negrąžino jokių paieškos rezultatų dainai: " + searchQuery);
-//                System.err.println("Visas API atsakymas: " + response.body());
-//            }
-//
-//        } catch (Exception e) {
-//            System.out.println("Failed to fetch data from YouTube!");
-//            e.printStackTrace();
-//        }
-//
-//        return "Nuoroda nerasta";
-//    }
+
 @Value("${invidious.instances}")
 private String[] instances;   // keli serveriai, atskirti kableliais
 

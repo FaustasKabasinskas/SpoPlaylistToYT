@@ -1,9 +1,11 @@
 package lt.viko.eif.fkabasinskas.model;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("unit")
 class TrackItemTest {
 
     @Test
@@ -50,5 +52,17 @@ class TrackItemTest {
 
         assertNotNull(track.getPlaylist());
         assertEquals("Mano mėgstamiausi", track.getPlaylist().getName());
+    }
+
+    @Test
+    void shouldStoreMediaFieldsAndDuration() {
+        TrackItem track = new TrackItem();
+        track.setDurationMs(215000L);
+        track.setYoutubeUrl("https://www.youtube.com/watch?v=abc");
+        track.setImageUrl("https://i.scdn.co/image/ab67616d0000b273f3c33fed0a21d3c24b5abeaa");
+
+        assertEquals(215000L, track.getDurationMs());
+        assertEquals("https://www.youtube.com/watch?v=abc", track.getYoutubeUrl());
+        assertEquals("https://i.scdn.co/image/ab67616d0000b273f3c33fed0a21d3c24b5abeaa", track.getImageUrl());
     }
 }

@@ -1,5 +1,6 @@
 package lt.viko.eif.fkabasinskas.model;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("unit")
 class PlaylistTest {
 
     @Test
@@ -53,4 +55,5 @@ class PlaylistTest {
         assertNotNull(playlist.getTracks());
         assertTrue(playlist.getTracks().isEmpty());
     }
+
 }
