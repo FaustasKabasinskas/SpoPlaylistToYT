@@ -1,0 +1,29 @@
+name: Testai
+on: [push, pull_request]
+jobs:
+  testai:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Parsisiųsti kodą
+        uses: actions/checkout@v4
+
+      - name: Įdiegti Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Paleisti visus testus ir patikrinti padengimą (>70%)
+        working-directory: playlist-api
+        run: |
+          chmod +x mvnw
+          ./mvnw -B clean verify
+
+      - name: Įkelti padengimo ataskaitą
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: padengimo-ataskaita
+          path: playlist-api/target/site/jacoco/
