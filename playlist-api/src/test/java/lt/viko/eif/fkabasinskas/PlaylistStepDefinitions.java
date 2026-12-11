@@ -72,7 +72,7 @@ public class PlaylistStepDefinitions {
 
     @When("Vartotojas pateikia galiojantį grojaraščio ID")
     public void vartotojas_pateikia_galiojanti_grojarascio_id() throws Exception {
-        String spotifyId = "37i9dQZF1DXcBWIGoYBM5M";
+        String spotifyId = "0iPQ4lGrvXDAoipBLBYDc5";
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url("/playlists/import/" + spotifyId)))
                 .POST(HttpRequest.BodyPublishers.noBody())

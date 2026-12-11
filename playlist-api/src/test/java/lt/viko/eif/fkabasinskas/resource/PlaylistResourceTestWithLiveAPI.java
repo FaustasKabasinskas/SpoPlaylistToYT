@@ -6,6 +6,7 @@ import lt.viko.eif.fkabasinskas.model.TrackItem;
 import lt.viko.eif.fkabasinskas.repository.PlaylistRepository;
 import lt.viko.eif.fkabasinskas.repository.TrackItemRepository;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,9 +17,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Tag("live")
 @SpringBootTest
 @TestPropertySource(properties = {
-        "spring.datasource.url=jdbc:h2:mem:testdb",
+        "spring.datasource.url=jdbc:h2:mem:testdb1",
         "spring.jpa.hibernate.ddl-auto=create-drop"
 })
 class PlaylistResourceTestWithLiveAPI {
@@ -127,7 +129,7 @@ class PlaylistResourceTestWithLiveAPI {
 
     @Test
     void shouldImportPlaylistSuccessfully() {
-        String SpotifyId = "37i9dQZEVXbMDoHDwVN2tF";
+        String SpotifyId = "0iPQ4lGrvXDAoipBLBYDc5";
 
         jakarta.ws.rs.core.Response response = playlistResource.importPlaylist(SpotifyId);
 
