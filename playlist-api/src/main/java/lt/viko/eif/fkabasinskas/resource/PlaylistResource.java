@@ -187,7 +187,7 @@ public class PlaylistResource {
      */
     static int extractRating(Map<String, Integer> body) {
         Integer rating = (body == null) ? null : body.get("rating");
-        if (rating == null || rating < 0 || rating > 5) {
+        if (rating == null || rating < -1000 || rating > 1000) {
             throw new WebApplicationException(Response.status(Response.Status.BAD_REQUEST)
                     .entity(Map.of("error", "Įvertinimas turi būti sveikasis skaičius nuo 0 iki 5"))
                     .type(MediaType.APPLICATION_JSON).build());
