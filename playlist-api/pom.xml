@@ -29,7 +29,7 @@
         <java.version>17</java.version>
         <cucumber.version>7.34.4</cucumber.version>
         <jacoco.version>0.8.15</jacoco.version>
-        <jacoco.minimum.coverage>0.70</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.99</jacoco.minimum.coverage>
     </properties>
 
 
